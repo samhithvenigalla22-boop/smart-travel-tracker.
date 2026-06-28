@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light dark; }
+html, body, #root { height: 100%; }
+
+body {
+  @apply font-sans antialiased text-slate-800 bg-slate-50;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(50,121,255,0.10) 0, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(168,85,247,0.08) 0, transparent 50%);
+  min-height: 100vh;
+}
+.dark body {
+  @apply text-slate-100 bg-[#0b1220];
+  background-image:
+    radial-gradient(at 0% 0%, rgba(50,121,255,0.18) 0, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(168,85,247,0.18) 0, transparent 50%);
+}
+
+.glass { @apply backdrop-blur-xl bg-white/60 border border-white/40 shadow-xl; }
+.dark .glass { @apply bg-white/5 border-white/10; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(120,120,140,0.35); border-radius: 9999px; }
+
+.dark .leaflet-tile { filter: brightness(0.7) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7); }
+.leaflet-container { background: #e6eef8; }
+.dark .leaflet-container { background: #0e1626; }
+
+.text-gradient {
+  background: linear-gradient(90deg,#3279ff,#a855f7,#ec4899);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+@keyframes shimmer { 0%{background-position:-400px 0} 100%{background-position:400px 0} }
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.05) 100%);
+  background-size: 800px 100%; animation: shimmer 1.5s infinite linear;
+}
